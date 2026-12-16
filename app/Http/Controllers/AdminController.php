@@ -21,17 +21,36 @@ class AdminController extends Controller
         $category->category_name = $request->input('category');
         $category->save();
 
-        toastr()->closeButton()->timeOut(5000)->addSuccess('Category added successfully!');
+        toastr()->timeout(1000)->closeButton()->addSuccess('Category added successfully!');
 
         return redirect()->back();
     }
-    public function delete_function($id)
+    public function delete_category($id)
     {
      $data = category::find($id);
 
      $data->delete();
 
+      toastr()->timeout(1000)->closeButton()->addSuccess('Category Deleted successfully!');
+
      return redirect()->back();
      
+    }
+
+    public function edit_category($id)
+    {
+         $data = category::find($id);
+        return view('admin.edit_category',compact('data'));
+    }
+
+    public function update_category(Request $request, $id)
+    {
+        $data = category::find($id);
+        $data->category_name = $request->category;
+        $data->save();
+
+        toastr()->timeout(1000)->closeButton()->addSuccess('Category updated successfully!');
+
+        return redirect('/View_category ');
     }
 }
