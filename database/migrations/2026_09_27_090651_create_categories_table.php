@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->string('category_name');
+            $table->string('title')->nullable();
+            $table->longText('description')->nullable();
+            $table->string('image')->nullable();
+            $table->string('price')->nullable();
+          $table->string('title')->nullable();
+          $table->string('quantity')->nullable();
             $table->timestamps();
         });
     }

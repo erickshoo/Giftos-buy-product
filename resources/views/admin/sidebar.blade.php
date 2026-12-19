@@ -17,13 +17,13 @@
                 
 
 
-                <li><a href="#exampledropdownDropdown" aria-expanded="false" data-toggle="collapse"> <i class="icon-windows"></i>Example dropdown </a>
+                <li><a href="#exampledropdownDropdown" aria-expanded="false" data-toggle="collapse"> <i class="icon-windows"></i>products </a>
                  <ul id="exampledropdownDropdown" class="collapse list-unstyled ">
-                    <li><a href="#">Page</a></li>
-                    <li><a href="#">Page</a></li>
-                    <li><a href="#">Page</a></li>
+                    <li><a href="{{ url('add_product') }}">add product</a></li>
+                    <li><a href="{{ url('View_products') }}">View products</a></li>
+                    <li><a href="{{ url('Edit_product') }}">Edit product</a></li>
                   </ul>
-                </li>
+                </li
                
-        </ul>
+          </ul>
       </nav>

@@ -53,4 +53,11 @@ class AdminController extends Controller
 
         return redirect('/View_category ');
     }
+
+    public function add_product()
+    {
+        return view('admin.add_product');
+    }
+
 }
+    
