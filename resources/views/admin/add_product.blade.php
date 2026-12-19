@@ -2,6 +2,49 @@
 <html>
   <head> 
    @include('admin.css')
+
+   <style type="text/css">
+
+    .div_deg
+    {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 60px;
+    }
+
+    h1{
+        color: white;
+    }
+
+    label{
+        display: inline-block;
+        width: 200px;
+        font-size:18px !important;
+        color: white!important;
+    }
+
+    input[tuye='text']
+    {
+     width: 350px;
+     height: 50px;
+    }
+
+
+    textarea{
+        width: 450px;
+        height: 80px;
+    }
+
+    .div_deg{
+        
+        padding-bottom: 15px;
+    }
+
+
+
+
+   </style>
   </head>
   <body>
     @include('admin.header')    
@@ -12,44 +55,56 @@
         <div class="page-header">
           <div class="container-fluid">
 
+
+            <h1>Add product</h1>
+
           <div class="dev_deg">
 
-          <form>
+          <form action="{{url('upload_product')}}" method="post" enctype="multipart/form-data">
+
+            @csrf
 
             <div>
-                <label>Product Title</label>
+                <label class="input_deg">Product Title</label>
                 <input type="text" name="title" placeholder="Enter product title">
             </div>
 
-            <div>
+            <div class="input_deg">
                 <label>Description</label>
                 <textarea name="description" placeholder="Enter product description"></textarea>  
             </div>
 
-            <div>
+            <div class="input_deg">
                 <label>Price</label>
                 <input type="text" name="price" placeholder="Enter product price">  
             </div>
 
-            <div>
+            <div class="input_deg">
                 <label>Quantity</label>
-                <input type="number" name="quantity" placeholder="Enter product quantity">
+                <input type="number" name="qty" placeholder="Enter product quantity">
             </div>
 
-             <div>
+             <div class="input_deg">
                 <label>Product Category</label>
-                <select>
-                <option>abc</option>
-                </select>
+
+         <select name="category" required>
+                <option>Select a Option</option>
+
+             @foreach($category as $category)
+
+                <option value="{{$category->category_name}}">{{$category->category_name}}</option>
+
+             @endforeach
+         </select>
             </div>
 
-            <div>
+            <div class="input_deg">
                 <label>Product Image</label>
                 <input type="file" name="image">
             </div>
 
-            <div>
-                <button type="submit">Add Product</button>
+            <div class="input_deg">
+                <input type="submit" value="Add Product" class="btn btn-success">
             </div>
 
 

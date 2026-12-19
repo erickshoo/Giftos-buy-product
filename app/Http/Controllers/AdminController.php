@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 use App\Models\category;
 
+use App\Models\Product;
+
 class AdminController extends Controller
 {
     public function View_category()
@@ -56,8 +58,45 @@ class AdminController extends Controller
 
     public function add_product()
     {
-        return view('admin.add_product');
+        $category = category::all();
+        return view('admin.add_product',compact('category'));
     }
 
+
+     public function upload_product(Request $request)
+    {
+          $data = new Product;
+
+          $data->title = $request->title;
+
+          $data->description = $request->description;
+
+          $data->price = $request->price;
+
+          $data->category = $request->category;
+
+          $data->quantity = $request->qty;
+
+            $image = $request->image;
+
+            if($image)
+            {
+                $imagename = time().'.'.$image->getClientOriginalExtension();
+                $request->image->move('products',$imagename);
+                $data->image = $imagename;
+
+                $data->image = $imagename;
+            }
+
+          $data->save();
+
+          toastr()->timeout(1000)->closeButton()->addSuccess('Product added successfully!');
+
+          return redirect()->back();
+
+    
+
+
+    }
 }
     
